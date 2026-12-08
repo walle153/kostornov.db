@@ -1,0 +1,81 @@
+==================================================================
+ПРОВЕРКА ПРАВ ДОСТУПА: роли sc_operator_kostornov / sc_observer_kostornov
+==================================================================
+### Оператор: SELECT клиентов (разрешено) [ожидается: OK]
+     clients_visible 
+    -----------------
+                  20
+    (1 row)
+    
+
+### Оператор: INSERT заказа (разрешено) [ожидается: OK]
+    INSERT 0 1
+
+### Оператор: UPDATE своего заказа (разрешено) [ожидается: OK]
+    UPDATE 1
+
+### Оператор: INSERT позиции своего заказа (разрешено) [ожидается: OK]
+    INSERT 0 1
+
+### Оператор: DELETE заказа (запрещено) [ожидается: DENY]
+    psql:<stdin>:1: ERROR:  permission denied for table orders
+
+### Оператор: INSERT в справочник услуг (запрещено) [ожидается: DENY]
+    psql:<stdin>:1: ERROR:  permission denied for table services
+
+### Оператор: UPDATE цены услуги (запрещено) [ожидается: DENY]
+    psql:<stdin>:1: ERROR:  permission denied for table services
+
+### Оператор: DELETE из справочника (запрещено) [ожидается: DENY]
+    psql:<stdin>:1: ERROR:  permission denied for table device_types
+
+### Оператор: CREATE TABLE (запрещено — нет права CREATE на схему) [ожидается: DENY]
+    psql:<stdin>:1: ERROR:  permission denied for schema service_center
+    LINE 1: CREATE TABLE service_center.t_x (id int);
+                         ^
+
+### Наблюдатель: SELECT заказов (разрешено) [ожидается: OK]
+     orders_visible 
+    ----------------
+              10501
+    (1 row)
+    
+
+### Наблюдатель: SELECT позиций (разрешено) [ожидается: OK]
+     items_visible 
+    ---------------
+             21011
+    (1 row)
+    
+
+### Наблюдатель: INSERT (запрещено) [ожидается: DENY]
+    psql:<stdin>:2: ERROR:  permission denied for table orders
+
+### Наблюдатель: UPDATE (запрещено) [ожидается: DENY]
+    psql:<stdin>:1: ERROR:  permission denied for table orders
+
+### Наблюдатель: DELETE (запрещено) [ожидается: DENY]
+    psql:<stdin>:1: ERROR:  permission denied for table order_items
+
+### Наблюдатель: CREATE TABLE (запрещено) [ожидается: DENY]
+    psql:<stdin>:1: ERROR:  permission denied for schema service_center
+    LINE 1: CREATE TABLE service_center.t_y (id int);
+                         ^
+
+### Наблюдатель: ALTER TABLE (запрещено) [ожидается: DENY]
+    psql:<stdin>:1: ERROR:  must be owner of table orders
+
+==================================================================
+Очистка тестовых записей (из сеанса владельца объектов)
+==================================================================
+    DELETE 1
+                  ?column?              
+    ------------------------------------
+     итого заказов после очистки: 10500
+    (1 row)
+    
+                  ?column?              
+    ------------------------------------
+     итого позиций после очистки: 21010
+    (1 row)
+    

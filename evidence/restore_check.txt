@@ -1,0 +1,33 @@
+-- сверка таблиц, записей, индексов и ограничений после восстановления
+=== Сверка оригинала и восстановленной копии ===
+-- количество строк в таблицах:
+orders: 10500
+order_items: 21010
+clients: 20
+devices: 30
+employees: 5
+services: 10
+device_types: 10
+-- то же в восстановленной базе:
+orders: 10500
+order_items: 21010
+clients: 20
+devices: 30
+employees: 5
+services: 10
+device_types: 10
+-- дополнительные индексы в восстановленной базе:
+idx_order_items_order_id
+idx_orders_device_id
+idx_orders_status_accepted_at
+-- ограничения таблиц в восстановленной базе (количество на таблицу):
+service_center.clients|8
+service_center.device_types|4
+service_center.devices|10
+service_center.employees|6
+service_center.order_items|11
+service_center.orders|12
+service_center.services|6
+-- контрольная сумма содержимого orders (сумма id и статусов):
+оригинал:    55140700|10500
+восстановл.: 55140700|10500
