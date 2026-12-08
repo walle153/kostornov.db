@@ -43,9 +43,8 @@ UP_11_01_Kostornov/
 │   ├── constraints_check.txt  — негативные проверки ограничений (A03, A04)
 │   ├── restore_check.txt      — сверка оригинала и восстановленной копии
 │   └── acceptance.md          — протокол проверок A01–A13
-├── backup/
-│   └── database.dump          — резервная копия БД (pg_dump, формат custom)
-└── report/                    — отчёт по практике (PDF)
+└── backup/
+    └── database.dump          — резервная копия БД (pg_dump, формат custom)
 ```
 
 ## Порядок развёртывания с нуля
