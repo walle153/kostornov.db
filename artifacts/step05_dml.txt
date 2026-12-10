@@ -1,0 +1,39 @@
+You are now connected to database "service_center_db" as user "postgres".
+BEGIN
+INSERT 0 2
+COMMIT
+ id | device_id |  status  | accepted_at | items |  total  
+----+-----------+----------+-------------+-------+---------
+ 51 |        12 | accepted | 2026-12-10  |     2 | 1200.00
+(1 row)
+
+UPDATE 1
+ id |  status   | accepted_at | completed_at 
+----+-----------+-------------+--------------
+ 51 | completed | 2026-12-10  | 2026-12-10
+(1 row)
+
+DELETE 1
+ leftover_items 
+----------------
+              2
+(1 row)
+
+ id |          name          | price  
+----+------------------------+--------
+  1 | Диагностика устройства | 500.00
+(1 row)
+
+BEGIN
+UPDATE 1
+ id | price  |       state       
+----+--------+-------------------
+  1 | 999.99 | внутри транзакции
+(1 row)
+
+ROLLBACK
+ id | price  |     state      
+----+--------+----------------
+  1 | 500.00 | после ROLLBACK
+(1 row)
+

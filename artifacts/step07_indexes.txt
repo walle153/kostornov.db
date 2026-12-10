@@ -1,0 +1,16 @@
+You are now connected to database "service_center_db" as user "postgres".
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+ANALYZE
+  tablename  |           indexname           |                                                  indexdef                                                   
+-------------+-------------------------------+-------------------------------------------------------------------------------------------------------------
+ order_items | idx_order_items_order_id      | CREATE INDEX idx_order_items_order_id ON service_center.order_items USING btree (order_id)
+ order_items | order_items_pkey              | CREATE UNIQUE INDEX order_items_pkey ON service_center.order_items USING btree (id)
+ order_items | uq_items_order_service        | CREATE UNIQUE INDEX uq_items_order_service ON service_center.order_items USING btree (order_id, service_id)
+ orders      | idx_orders_device_id          | CREATE INDEX idx_orders_device_id ON service_center.orders USING btree (device_id)
+ orders      | idx_orders_status_accepted_at | CREATE INDEX idx_orders_status_accepted_at ON service_center.orders USING btree (status, accepted_at)
+ orders      | orders_pkey                   | CREATE UNIQUE INDEX orders_pkey ON service_center.orders USING btree (id)
+(6 rows)
+

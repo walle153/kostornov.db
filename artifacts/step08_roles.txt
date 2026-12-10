@@ -1,0 +1,40 @@
+You are now connected to database "service_center_db" as user "postgres".
+DO
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+        grantee        |  table_name  | privilege_type 
+-----------------------+--------------+----------------
+ sc_observer_kostornov | clients      | SELECT
+ sc_observer_kostornov | device_types | SELECT
+ sc_observer_kostornov | devices      | SELECT
+ sc_observer_kostornov | employees    | SELECT
+ sc_observer_kostornov | order_items  | SELECT
+ sc_observer_kostornov | orders       | SELECT
+ sc_observer_kostornov | services     | SELECT
+ sc_operator_kostornov | clients      | SELECT
+ sc_operator_kostornov | device_types | SELECT
+ sc_operator_kostornov | devices      | SELECT
+ sc_operator_kostornov | employees    | SELECT
+ sc_operator_kostornov | order_items  | INSERT
+ sc_operator_kostornov | order_items  | SELECT
+ sc_operator_kostornov | order_items  | UPDATE
+ sc_operator_kostornov | orders       | INSERT
+ sc_operator_kostornov | orders       | SELECT
+ sc_operator_kostornov | orders       | UPDATE
+ sc_operator_kostornov | services     | SELECT
+(18 rows)
+

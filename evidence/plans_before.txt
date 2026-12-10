@@ -1,46 +1,47 @@
+Pager usage is off.
 === P1: активные заказы за период (Q01), EXPLAIN (ANALYZE, BUFFERS) ===
                                                                             QUERY PLAN                                                                             
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
- Sort  (cost=314.29..316.00 rows=684 width=236) (actual time=1.186..1.204 rows=682.00 loops=1)
+ Sort  (cost=314.29..316.00 rows=684 width=236) (actual time=1.202..1.219 rows=682.00 loops=1)
    Sort Key: o.accepted_at, o.id
    Sort Method: quicksort  Memory: 61kB
    Buffers: shared hit=89
-   ->  Hash Join  (cost=14.50..282.08 rows=684 width=236) (actual time=0.078..1.034 rows=682.00 loops=1)
+   ->  Hash Join  (cost=14.50..282.08 rows=684 width=236) (actual time=0.063..1.042 rows=682.00 loops=1)
          Hash Cond: (o.device_id = d.id)
          Buffers: shared hit=83
-         ->  Seq Scan on orders o  (cost=0.00..265.75 rows=684 width=22) (actual time=0.046..0.925 rows=682.00 loops=1)
+         ->  Seq Scan on orders o  (cost=0.00..265.75 rows=684 width=22) (actual time=0.035..0.898 rows=682.00 loops=1)
                Filter: (((status)::text = ANY ('{accepted,in_progress}'::text[])) AND (accepted_at >= '2025-06-01'::date) AND (accepted_at <= '2025-09-30'::date))
                Rows Removed by Filter: 9818
                Buffers: shared hit=82
-         ->  Hash  (cost=12.00..12.00 rows=200 width=222) (actual time=0.020..0.021 rows=30.00 loops=1)
+         ->  Hash  (cost=12.00..12.00 rows=200 width=222) (actual time=0.018..0.018 rows=30.00 loops=1)
                Buckets: 1024  Batches: 1  Memory Usage: 10kB
                Buffers: shared hit=1
-               ->  Seq Scan on devices d  (cost=0.00..12.00 rows=200 width=222) (actual time=0.009..0.012 rows=30.00 loops=1)
+               ->  Seq Scan on devices d  (cost=0.00..12.00 rows=200 width=222) (actual time=0.007..0.009 rows=30.00 loops=1)
                      Buffers: shared hit=1
  Planning:
    Buffers: shared hit=210
- Planning Time: 0.415 ms
- Execution Time: 1.244 ms
+ Planning Time: 0.445 ms
+ Execution Time: 1.269 ms
 (20 rows)
 
 === P2: заказы и позиции устройства №7 (Q03/Q05), EXPLAIN (ANALYZE, BUFFERS) ===
                                                                     QUERY PLAN                                                                    
 --------------------------------------------------------------------------------------------------------------------------------------------------
- Sort  (cost=671.50..673.31 rows=726 width=275) (actual time=2.758..2.779 rows=727.00 loops=1)
+ Sort  (cost=671.50..673.31 rows=726 width=275) (actual time=2.801..2.821 rows=727.00 loops=1)
    Sort Key: o.accepted_at, o.id
    Sort Method: quicksort  Memory: 86kB
    Buffers: shared hit=227
-   ->  Nested Loop  (cost=217.94..637.00 rows=726 width=275) (actual time=0.630..2.606 rows=727.00 loops=1)
+   ->  Nested Loop  (cost=217.94..637.00 rows=726 width=275) (actual time=0.648..2.648 rows=727.00 loops=1)
          Buffers: shared hit=227
-         ->  Hash Join  (cost=217.79..617.06 rows=726 width=21) (actual time=0.614..2.397 rows=727.00 loops=1)
+         ->  Hash Join  (cost=217.79..617.06 rows=726 width=21) (actual time=0.626..2.431 rows=727.00 loops=1)
                Hash Cond: (oi.order_id = o.id)
                Buffers: shared hit=216
-               ->  Seq Scan on order_items oi  (cost=0.00..344.10 rows=21010 width=17) (actual time=0.005..0.772 rows=21010.00 loops=1)
+               ->  Seq Scan on order_items oi  (cost=0.00..344.10 rows=21010 width=17) (actual time=0.006..0.769 rows=21010.00 loops=1)
                      Buffers: shared hit=134
-               ->  Hash  (cost=213.25..213.25 rows=363 width=8) (actual time=0.597..0.598 rows=363.00 loops=1)
+               ->  Hash  (cost=213.25..213.25 rows=363 width=8) (actual time=0.609..0.610 rows=363.00 loops=1)
                      Buckets: 1024  Batches: 1  Memory Usage: 23kB
                      Buffers: shared hit=82
-                     ->  Seq Scan on orders o  (cost=0.00..213.25 rows=363 width=8) (actual time=0.006..0.558 rows=363.00 loops=1)
+                     ->  Seq Scan on orders o  (cost=0.00..213.25 rows=363 width=8) (actual time=0.004..0.565 rows=363.00 loops=1)
                            Filter: (device_id = 7)
                            Rows Removed by Filter: 10137
                            Buffers: shared hit=82
@@ -50,13 +51,13 @@
                Estimates: capacity=10 distinct keys=10 lookups=726 hit percent=98.62%
                Hits: 717  Misses: 10  Evictions: 0  Overflows: 0  Memory Usage: 2kB
                Buffers: shared hit=11
-               ->  Index Scan using services_pkey on services s  (cost=0.15..0.17 rows=1 width=262) (actual time=0.001..0.001 rows=1.00 loops=10)
+               ->  Index Scan using services_pkey on services s  (cost=0.15..0.17 rows=1 width=262) (actual time=0.002..0.002 rows=1.00 loops=10)
                      Index Cond: (id = oi.service_id)
                      Index Searches: 10
                      Buffers: shared hit=11
  Planning:
    Buffers: shared hit=108
- Planning Time: 0.312 ms
- Execution Time: 2.831 ms
+ Planning Time: 0.338 ms
+ Execution Time: 2.870 ms
 (32 rows)
 
