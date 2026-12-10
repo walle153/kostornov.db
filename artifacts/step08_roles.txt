@@ -38,3 +38,19 @@ REVOKE
  sc_operator_kostornov | services     | SELECT
 (18 rows)
 
+        rolname        | rolsuper | rolcreatedb | rolcreaterole | rolinherit 
+-----------------------+----------+-------------+---------------+------------
+ sc_observer_kostornov | f        | f           | f             | t
+ sc_operator_kostornov | f        | f           | f             | t
+(2 rows)
+
+ tableowner | tables_owned 
+------------+--------------
+ postgres   |            7
+(1 row)
+
+ public_usage_schema | public_create_schema | public_select_orders | public_insert_orders | public_delete_orders 
+---------------------+----------------------+----------------------+----------------------+----------------------
+ f                   | f                    | f                    | f                    | f
+(1 row)
+

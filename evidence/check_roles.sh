@@ -110,6 +110,30 @@ check "Наблюдатель: ALTER TABLE (запрещено)" \
 ALTER TABLE service_center.orders ADD COLUMN zzz int;
 SQL
 
+check "Атрибуты ролей: SUPERUSER/CREATEDB/CREATEROLE отключены" \
+  "$ADMIN -f -" OK <<'SQL'
+SELECT rolname, rolsuper, rolcreatedb, rolcreaterole, rolinherit
+FROM pg_roles
+WHERE rolname IN ('sc_operator_kostornov', 'sc_observer_kostornov')
+ORDER BY rolname;
+SQL
+
+check "Владелец рабочих объектов — postgres (роли объектами не владеют)" \
+  "$ADMIN -f -" OK <<'SQL'
+SELECT tableowner, COUNT(*) AS tables_owned
+FROM pg_tables WHERE schemaname = 'service_center'
+GROUP BY tableowner ORDER BY tableowner;
+SQL
+
+check "Права роли PUBLIC на схему и таблицы отсутствуют" \
+  "$ADMIN -f -" OK <<'SQL'
+SELECT has_schema_privilege('public', 'service_center', 'USAGE')  AS public_usage_schema,
+       has_schema_privilege('public', 'service_center', 'CREATE') AS public_create_schema,
+       has_table_privilege('public', 'service_center.orders', 'SELECT') AS public_select_orders,
+       has_table_privilege('public', 'service_center.orders', 'INSERT') AS public_insert_orders,
+       has_table_privilege('public', 'service_center.orders', 'DELETE') AS public_delete_orders;
+SQL
+
 echo "=================================================================="
 echo "Очистка тестовых записей (из сеанса владельца объектов)"
 echo "=================================================================="

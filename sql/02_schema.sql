@@ -119,6 +119,8 @@ CREATE TABLE service_center.orders (
         CHECK (planned_completion IS NULL OR planned_completion >= accepted_at),
     CONSTRAINT chk_orders_completed
         CHECK (status <> 'completed' OR completed_at IS NOT NULL),
+    CONSTRAINT chk_orders_completion_date
+        CHECK (completed_at IS NULL OR completed_at >= accepted_at),
     CONSTRAINT chk_orders_cancelled
         CHECK (status <> 'cancelled' OR completed_at IS NULL)
 );

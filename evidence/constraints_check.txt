@@ -23,3 +23,6 @@ DETAIL:  Failing row contains (10505, 1, 1, unknown_status, 2026-12-10, null, nu
 === A04.7: отрицательная цена услуги (CHECK price >= 0) ===
 psql:/home/z/my-project/up1101/artifacts/check_constraints.sql:36: ERROR:  new row for relation "services" violates check constraint "chk_services_price"
 DETAIL:  Failing row contains (11, Тест отрицательной цены, -100.00).
+=== A04.8: дата завершения раньше даты приёма (CHECK chk_orders_completion_date) ===
+psql:/home/z/my-project/up1101/artifacts/check_constraints.sql:41: ERROR:  new row for relation "orders" violates check constraint "chk_orders_completion_date"
+DETAIL:  Failing row contains (10506, 1, 1, completed, 2026-12-01, 2026-12-05, 2026-11-30).

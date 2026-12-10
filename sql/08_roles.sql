@@ -98,3 +98,25 @@ FROM information_schema.role_table_grants
 WHERE table_schema = 'service_center'
   AND grantee IN ('sc_operator_kostornov', 'sc_observer_kostornov')
 ORDER BY grantee, table_name, privilege_type;
+
+-- ---------------------------------------------------------------------------
+-- 8. Контроль отсутствия повышенных прав, владения объектами и прав PUBLIC
+--    (ожидается: rolsuper/rolcreatedb/rolcreaterole = f; все объекты
+--    принадлежат postgres; у PUBLIC нет прав на схему и таблицы)
+-- ---------------------------------------------------------------------------
+SELECT rolname, rolsuper, rolcreatedb, rolcreaterole, rolinherit
+FROM pg_roles
+WHERE rolname IN ('sc_operator_kostornov', 'sc_observer_kostornov')
+ORDER BY rolname;
+
+SELECT tableowner, COUNT(*) AS tables_owned
+FROM pg_tables
+WHERE schemaname = 'service_center'
+GROUP BY tableowner
+ORDER BY tableowner;
+
+SELECT has_schema_privilege('public', 'service_center', 'USAGE')  AS public_usage_schema,
+       has_schema_privilege('public', 'service_center', 'CREATE') AS public_create_schema,
+       has_table_privilege('public', 'service_center.orders', 'SELECT') AS public_select_orders,
+       has_table_privilege('public', 'service_center.orders', 'INSERT') AS public_insert_orders,
+       has_table_privilege('public', 'service_center.orders', 'DELETE') AS public_delete_orders;

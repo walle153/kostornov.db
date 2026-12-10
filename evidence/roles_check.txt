@@ -65,6 +65,28 @@
 ### Наблюдатель: ALTER TABLE (запрещено) [ожидается: DENY]
     psql:<stdin>:1: ERROR:  must be owner of table orders
 
+### Атрибуты ролей: SUPERUSER/CREATEDB/CREATEROLE отключены [ожидается: OK]
+            rolname        | rolsuper | rolcreatedb | rolcreaterole | rolinherit 
+    -----------------------+----------+-------------+---------------+------------
+     sc_observer_kostornov | f        | f           | f             | t
+     sc_operator_kostornov | f        | f           | f             | t
+    (2 rows)
+    
+
+### Владелец рабочих объектов — postgres (роли объектами не владеют) [ожидается: OK]
+     tableowner | tables_owned 
+    ------------+--------------
+     postgres   |            7
+    (1 row)
+    
+
+### Права роли PUBLIC на схему и таблицы отсутствуют [ожидается: OK]
+     public_usage_schema | public_create_schema | public_select_orders | public_insert_orders | public_delete_orders 
+    ---------------------+----------------------+----------------------+----------------------+----------------------
+     f                   | f                    | f                    | f                    | f
+    (1 row)
+    
+
 ==================================================================
 Очистка тестовых записей (из сеанса владельца объектов)
 ==================================================================

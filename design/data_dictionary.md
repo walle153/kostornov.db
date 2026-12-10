@@ -61,7 +61,7 @@
 | status | varchar(20) | NOT NULL | DEFAULT 'accepted'; CHECK IN ('accepted','in_progress','completed','cancelled') | Статус заказа |
 | accepted_at | date | NOT NULL | DEFAULT CURRENT_DATE | Дата приёма |
 | planned_completion | date | NULL | CHECK ≥ accepted_at (chk_orders_dates) | Плановая дата завершения |
-| completed_at | date | NULL | CHECK: заполнена для completed (chk_orders_completed); пуста для cancelled (chk_orders_cancelled) | Фактическая дата завершения |
+| completed_at | date | NULL | CHECK: заполнена для completed (chk_orders_completed); не раньше accepted_at (chk_orders_completion_date); пуста для cancelled (chk_orders_cancelled) | Фактическая дата завершения |
 
 ### 7. order_items — позиции заказов (реализация связи M:N «заказы — услуги»)
 

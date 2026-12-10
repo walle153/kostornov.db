@@ -34,3 +34,8 @@ VALUES (1, 1, 'unknown_status');
 \echo '=== A04.7: отрицательная цена услуги (CHECK price >= 0) ==='
 INSERT INTO service_center.services (name, price)
 VALUES ('Тест отрицательной цены', -100.00);
+
+\echo '=== A04.8: дата завершения раньше даты приёма (CHECK chk_orders_completion_date) ==='
+INSERT INTO service_center.orders (device_id, employee_id, status,
+                                   accepted_at, planned_completion, completed_at)
+VALUES (1, 1, 'completed', DATE '2026-12-01', DATE '2026-12-05', DATE '2026-11-30');

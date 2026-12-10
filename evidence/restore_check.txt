@@ -26,7 +26,7 @@ service_center.device_types|4
 service_center.devices|10
 service_center.employees|6
 service_center.order_items|11
-service_center.orders|12
+service_center.orders|13
 service_center.services|6
 -- контрольная сумма содержимого orders (сумма id и статусов):
 оригинал:    55140700|10500
