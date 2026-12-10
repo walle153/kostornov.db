@@ -13,12 +13,15 @@ UPDATE 1
  51 | completed | 2026-12-10  | 2026-12-10
 (1 row)
 
+BEGIN
+SELECT 1
 DELETE 1
- leftover_items 
-----------------
-              2
+ deleted_order_id | leftover_items 
+------------------+----------------
+               51 |              0
 (1 row)
 
+COMMIT
  id |          name          | price  
 ----+------------------------+--------
   1 | Диагностика устройства | 500.00

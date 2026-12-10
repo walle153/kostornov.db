@@ -2,54 +2,54 @@ Pager usage is off.
 === P1: активные заказы за период (Q01), EXPLAIN (ANALYZE, BUFFERS) ===
                                                                                  QUERY PLAN                                                                                  
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
- Sort  (cost=159.80..161.51 rows=684 width=236) (actual time=0.428..0.445 rows=682.00 loops=1)
+ Sort  (cost=159.80..161.51 rows=684 width=236) (actual time=0.409..0.425 rows=682.00 loops=1)
    Sort Key: o.accepted_at, o.id
    Sort Method: quicksort  Memory: 61kB
    Buffers: shared hit=35 read=5
-   ->  Hash Join  (cost=31.79..127.59 rows=684 width=236) (actual time=0.110..0.285 rows=682.00 loops=1)
+   ->  Hash Join  (cost=31.79..127.59 rows=684 width=236) (actual time=0.100..0.257 rows=682.00 loops=1)
          Hash Cond: (o.device_id = d.id)
          Buffers: shared hit=29 read=5
-         ->  Bitmap Heap Scan on orders o  (cost=17.29..111.26 rows=684 width=22) (actual time=0.079..0.174 rows=682.00 loops=1)
+         ->  Bitmap Heap Scan on orders o  (cost=17.29..111.26 rows=684 width=22) (actual time=0.074..0.151 rows=682.00 loops=1)
                Recheck Cond: (((status)::text = ANY ('{accepted,in_progress}'::text[])) AND (accepted_at >= '2025-06-01'::date) AND (accepted_at <= '2025-09-30'::date))
                Heap Blocks: exact=27
                Buffers: shared hit=28 read=5
-               ->  Bitmap Index Scan on idx_orders_status_accepted_at  (cost=0.00..17.12 rows=684 width=0) (actual time=0.068..0.069 rows=682.00 loops=1)
+               ->  Bitmap Index Scan on idx_orders_status_accepted_at  (cost=0.00..17.12 rows=684 width=0) (actual time=0.063..0.063 rows=682.00 loops=1)
                      Index Cond: (((status)::text = ANY ('{accepted,in_progress}'::text[])) AND (accepted_at >= '2025-06-01'::date) AND (accepted_at <= '2025-09-30'::date))
                      Index Searches: 2
                      Buffers: shared hit=1 read=5
-         ->  Hash  (cost=12.00..12.00 rows=200 width=222) (actual time=0.019..0.019 rows=30.00 loops=1)
+         ->  Hash  (cost=12.00..12.00 rows=200 width=222) (actual time=0.017..0.017 rows=30.00 loops=1)
                Buckets: 1024  Batches: 1  Memory Usage: 10kB
                Buffers: shared hit=1
-               ->  Seq Scan on devices d  (cost=0.00..12.00 rows=200 width=222) (actual time=0.009..0.011 rows=30.00 loops=1)
+               ->  Seq Scan on devices d  (cost=0.00..12.00 rows=200 width=222) (actual time=0.007..0.009 rows=30.00 loops=1)
                      Buffers: shared hit=1
  Planning:
-   Buffers: shared hit=253 read=2
- Planning Time: 0.505 ms
- Execution Time: 0.489 ms
+   Buffers: shared hit=255 read=2
+ Planning Time: 0.542 ms
+ Execution Time: 0.472 ms
 (24 rows)
 
 === P2: заказы и позиции устройства №7 (Q03/Q05), EXPLAIN (ANALYZE, BUFFERS) ===
                                                                          QUERY PLAN                                                                         
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
- Sort  (cost=551.88..553.70 rows=726 width=275) (actual time=2.277..2.296 rows=727.00 loops=1)
+ Sort  (cost=551.88..553.70 rows=726 width=275) (actual time=2.281..2.299 rows=727.00 loops=1)
    Sort Key: o.accepted_at, o.id
    Sort Method: quicksort  Memory: 86kB
    Buffers: shared hit=227 read=2
-   ->  Nested Loop  (cost=98.33..517.38 rows=726 width=275) (actual time=0.180..2.143 rows=727.00 loops=1)
+   ->  Nested Loop  (cost=98.33..517.38 rows=726 width=275) (actual time=0.159..2.148 rows=727.00 loops=1)
          Buffers: shared hit=227 read=2
-         ->  Hash Join  (cost=98.17..497.45 rows=726 width=21) (actual time=0.171..1.944 rows=727.00 loops=1)
+         ->  Hash Join  (cost=98.17..497.45 rows=726 width=21) (actual time=0.152..1.936 rows=727.00 loops=1)
                Hash Cond: (oi.order_id = o.id)
                Buffers: shared hit=216 read=2
-               ->  Seq Scan on order_items oi  (cost=0.00..344.10 rows=21010 width=17) (actual time=0.005..0.755 rows=21010.00 loops=1)
+               ->  Seq Scan on order_items oi  (cost=0.00..344.10 rows=21010 width=17) (actual time=0.005..0.773 rows=21010.00 loops=1)
                      Buffers: shared hit=134
-               ->  Hash  (cost=93.64..93.64 rows=363 width=8) (actual time=0.159..0.159 rows=363.00 loops=1)
+               ->  Hash  (cost=93.64..93.64 rows=363 width=8) (actual time=0.140..0.141 rows=363.00 loops=1)
                      Buckets: 1024  Batches: 1  Memory Usage: 23kB
                      Buffers: shared hit=82 read=2
-                     ->  Bitmap Heap Scan on orders o  (cost=7.10..93.64 rows=363 width=8) (actual time=0.030..0.104 rows=363.00 loops=1)
+                     ->  Bitmap Heap Scan on orders o  (cost=7.10..93.64 rows=363 width=8) (actual time=0.029..0.105 rows=363.00 loops=1)
                            Recheck Cond: (device_id = 7)
                            Heap Blocks: exact=82
                            Buffers: shared hit=82 read=2
-                           ->  Bitmap Index Scan on idx_orders_device_id  (cost=0.00..7.01 rows=363 width=0) (actual time=0.018..0.018 rows=363.00 loops=1)
+                           ->  Bitmap Index Scan on idx_orders_device_id  (cost=0.00..7.01 rows=363 width=0) (actual time=0.018..0.019 rows=363.00 loops=1)
                                  Index Cond: (device_id = 7)
                                  Index Searches: 1
                                  Buffers: shared read=2
@@ -64,8 +64,8 @@ Pager usage is off.
                      Index Searches: 10
                      Buffers: shared hit=11
  Planning:
-   Buffers: shared hit=115 read=4
- Planning Time: 0.313 ms
- Execution Time: 2.337 ms
+   Buffers: shared hit=113 read=4
+ Planning Time: 0.332 ms
+ Execution Time: 2.341 ms
 (36 rows)
 

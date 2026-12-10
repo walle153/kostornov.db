@@ -90,7 +90,7 @@
 
 | Индекс | Поля | Назначение |
 | --- | --- | --- |
-| idx_order_items_order_id | order_items(order_id) | Соединение и выборка позиций по заказу (Q03, Q05, Q09, замер P2) |
+| idx_order_items_order_id | order_items(order_id) | Соединение и точечная выборка позиций по заказу (Q03, Q05, Q09); в замере P2 планировщик сохраняет Hash Join, индекс работает при выборках по одному заказу |
 | idx_orders_device_id | orders(device_id) | Выборка истории заказов устройства (замер P2) |
 | idx_orders_status_accepted_at | orders(status, accepted_at) | Активные заказы за период с сортировкой по дате (Q01, Q08, замер P1) |
 

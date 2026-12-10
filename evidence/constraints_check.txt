@@ -1,25 +1,25 @@
 Pager usage is off.
 === A03: заказ с несуществующим устройством (внешний ключ) ===
-psql:evidence/check_constraints.sql:8: ERROR:  insert or update on table "orders" violates foreign key constraint "orders_device_id_fkey"
+psql:/home/z/my-project/up1101/artifacts/check_constraints.sql:8: ERROR:  insert or update on table "orders" violates foreign key constraint "orders_device_id_fkey"
 DETAIL:  Key (device_id)=(99999) is not present in table "devices".
 === A04.1: дубликат уникального телефона клиента (UNIQUE) ===
-psql:evidence/check_constraints.sql:12: ERROR:  duplicate key value violates unique constraint "clients_phone_key"
+psql:/home/z/my-project/up1101/artifacts/check_constraints.sql:12: ERROR:  duplicate key value violates unique constraint "clients_phone_key"
 DETAIL:  Key (phone)=(+7922100001) already exists.
 === A04.2: позиция заказа с нулевым количеством (CHECK quantity > 0) ===
-psql:evidence/check_constraints.sql:16: ERROR:  new row for relation "order_items" violates check constraint "chk_items_quantity"
-DETAIL:  Failing row contains (21015, 1, 1, 0, 500.00).
+psql:/home/z/my-project/up1101/artifacts/check_constraints.sql:16: ERROR:  new row for relation "order_items" violates check constraint "chk_items_quantity"
+DETAIL:  Failing row contains (21014, 1, 1, 0, 500.00).
 === A04.3: устройство без обязательной модели (NOT NULL) ===
-psql:evidence/check_constraints.sql:20: ERROR:  null value in column "model" of relation "devices" violates not-null constraint
-DETAIL:  Failing row contains (32, 1, 1, null, null, null).
+psql:/home/z/my-project/up1101/artifacts/check_constraints.sql:20: ERROR:  null value in column "model" of relation "devices" violates not-null constraint
+DETAIL:  Failing row contains (31, 1, 1, null, null, null).
 === A04.4: завершённый заказ без фактической даты (CHECK chk_orders_completed) ===
-psql:evidence/check_constraints.sql:23: ERROR:  new row for relation "orders" violates check constraint "chk_orders_completed"
+psql:/home/z/my-project/up1101/artifacts/check_constraints.sql:23: ERROR:  new row for relation "orders" violates check constraint "chk_orders_completed"
 DETAIL:  Failing row contains (1, 8, 2, completed, 2025-10-06, 2025-10-12, null).
 === A04.5: плановая дата раньше даты приёма (CHECK chk_orders_dates) ===
-psql:evidence/check_constraints.sql:28: ERROR:  new row for relation "orders" violates check constraint "chk_orders_dates"
-DETAIL:  Failing row contains (10507, 1, 1, accepted, 2026-12-01, 2026-11-01, null).
+psql:/home/z/my-project/up1101/artifacts/check_constraints.sql:28: ERROR:  new row for relation "orders" violates check constraint "chk_orders_dates"
+DETAIL:  Failing row contains (10504, 1, 1, accepted, 2026-12-01, 2026-11-01, null).
 === A04.6: недопустимый статус заказа (CHECK chk_orders_status) ===
-psql:evidence/check_constraints.sql:32: ERROR:  new row for relation "orders" violates check constraint "chk_orders_status"
-DETAIL:  Failing row contains (10508, 1, 1, unknown_status, 2026-12-10, null, null).
+psql:/home/z/my-project/up1101/artifacts/check_constraints.sql:32: ERROR:  new row for relation "orders" violates check constraint "chk_orders_status"
+DETAIL:  Failing row contains (10505, 1, 1, unknown_status, 2026-12-10, null, null).
 === A04.7: отрицательная цена услуги (CHECK price >= 0) ===
-psql:evidence/check_constraints.sql:36: ERROR:  new row for relation "services" violates check constraint "chk_services_price"
-DETAIL:  Failing row contains (12, Тест отрицательной цены, -100.00).
+psql:/home/z/my-project/up1101/artifacts/check_constraints.sql:36: ERROR:  new row for relation "services" violates check constraint "chk_services_price"
+DETAIL:  Failing row contains (11, Тест отрицательной цены, -100.00).

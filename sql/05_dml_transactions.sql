@@ -66,14 +66,24 @@ WHERE id = (SELECT MAX(id) FROM service_center.orders);
 --      ссылочной целостности: позиции тестового заказа удаляются
 --      каскадно (ON DELETE CASCADE), сам заказ удаляется.
 --      Тестовые записи из D01-D02 удаляются, основной набор не затронут.
+--      Идентификатор удаляемого заказа сохраняется во временной таблице,
+--      затем отдельной инструкцией проверяется, что позиций с этим
+--      order_id не осталось (отдельный запрос видит состояние ПОСЛЕ
+--      каскадного удаления, в отличие от подзапроса внутри CTE).
 -- ---------------------------------------------------------------------------
+BEGIN;
+CREATE TEMP TABLE d03_deleted ON COMMIT DROP AS
+    SELECT MAX(id) AS deleted_order_id FROM service_center.orders;
+
 DELETE FROM service_center.orders
-WHERE id = (SELECT MAX(id) FROM service_center.orders);
+WHERE id = (SELECT deleted_order_id FROM d03_deleted);
 
 -- проверка: ни заказа, ни его позиций не осталось
-SELECT COUNT(*) AS leftover_items
-FROM service_center.order_items
-WHERE order_id = (SELECT MAX(id) FROM service_center.orders);
+SELECT d.deleted_order_id,
+       (SELECT COUNT(*) FROM service_center.order_items oi
+         WHERE oi.order_id = d.deleted_order_id) AS leftover_items
+FROM d03_deleted d;
+COMMIT;
 
 -- ---------------------------------------------------------------------------
 -- D04. Изменение в транзакции с ROLLBACK: попытка изменить цену услуги.
