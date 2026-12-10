@@ -54,8 +54,11 @@ UP_11_01_Kostornov/
 │   ├── step06_benchmark.txt   — наполнение нагрузочного набора (A05)
 │   ├── step07_indexes.txt     — создание индексов I01–I03 (A09)
 │   └── step08_roles.txt       — создание ролей и прав (A10, A11)
-└── backup/
-    └── database.dump          — резервная копия БД (pg_dump, формат custom)
+├── backup/
+│   └── database.dump          — резервная копия БД (pg_dump, формат custom)
+└── report/
+    └── README.md              — пояснение: отчёт сдаётся отдельно (PDF),
+                                 в репозитории не публикуется
 ```
 
 ## Порядок развёртывания с нуля
